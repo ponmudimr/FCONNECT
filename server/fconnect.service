@@ -1,0 +1,21 @@
+[Unit]
+Description=FCONNECT SMS Receiver (Tailscale-only)
+After=network-online.target graphical-session.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Update paths below if you cloned FCONNECT elsewhere.
+WorkingDirectory=%h/GIT/FCONNECT/server
+Environment=FCONNECT_PORT=8000
+Environment=FCONNECT_TAILSCALE_WAIT_SECONDS=60
+Environment=FCONNECT_DB_PATH=%h/GIT/FCONNECT/server/sms.db
+Environment=FCONNECT_DEVICES_FILE=%h/GIT/FCONNECT/server/devices.json
+ExecStart=%h/GIT/FCONNECT/server/.venv/bin/python %h/GIT/FCONNECT/server/main.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

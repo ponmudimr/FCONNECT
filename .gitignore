@@ -1,0 +1,42 @@
+# Secrets & runtime data (NEVER commit)
+devices.json
+server/devices.json
+.env
+server/.env
+*.env
+sms.db
+sms.db-journal
+sms.db-wal
+sms.db-shm
+server/sms.db
+server/sms.db-*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+server/.venv/
+server/venv/
+.pytest_cache/
+*.egg-info/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/app/*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
